@@ -1,0 +1,44 @@
+# Netlify cache rules — put this file in the same folder as index.html
+#
+# Why: without a cache rule, a returning visitor re-checks every single file
+# with the server before the page can render. With 27 files that is 27 round
+# trips. These rules let the browser reuse what it already has.
+#
+# HTML is deliberately NOT cached, so your edits go live the moment you push.
+# Media is cached for one week, which covers a recruiter revisiting your site
+# without trapping anyone on an old image for long. If you replace an image
+# and want it seen immediately, save it under a new filename.
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Video, posters, images, icons — one week
+/*.mp4
+  Cache-Control: public, max-age=604800
+/*.webm
+  Cache-Control: public, max-age=604800
+/*.jpg
+  Cache-Control: public, max-age=604800
+/*.jpeg
+  Cache-Control: public, max-age=604800
+/*.png
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.gif
+  Cache-Control: public, max-age=604800
+/*.svg
+  Cache-Control: public, max-age=604800
+/*.ico
+  Cache-Control: public, max-age=604800
+
+# Animation data files
+/lottie/*
+  Cache-Control: public, max-age=604800
+
+# Resume — one day, so an updated CV reaches people quickly
+/*.pdf
+  Cache-Control: public, max-age=86400
