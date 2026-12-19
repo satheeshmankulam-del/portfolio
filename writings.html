@@ -43,7 +43,11 @@ a{text-decoration:none;color:inherit}
 .writing-item{display:grid;grid-template-columns:96px 1fr auto;gap:1.5rem;align-items:center;padding:1.5rem 1rem;border-top:1px solid var(--border);border-radius:14px;transition:box-shadow .22s ease,transform .22s ease}
 .writing-item:hover{box-shadow:0 10px 26px rgba(26,31,68,.1);transform:translateY(-3px);border-top-color:transparent}
 .writing-item:first-child{border-top:none}
-.writing-thumb{width:96px;height:96px;border-radius:14px;flex-shrink:0;overflow:hidden;background-size:cover;background-position:center}
+.writing-thumb{position:relative;width:96px;height:96px;border-radius:14px;flex-shrink:0;overflow:hidden}
+.writing-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wt-play{opacity:0;transition:opacity .18s ease}
+.writing-item:hover .wt-play,.writing-item:focus-visible .wt-play{opacity:1}
+@media(prefers-reduced-motion:reduce){.wt-play{display:none}}
 .writing-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .writing-title{font-size:1.05rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;letter-spacing:-.005em}
 .writing-excerpt{font-size:.85rem;color:var(--navy-soft);line-height:1.65;margin-bottom:.5rem}
@@ -94,115 +98,115 @@ footer{padding:2.5rem clamp(1.25rem,5vw,3.5rem);border-top:1px solid var(--borde
   <div class="writing-list">
 
     <a href="case-swiggy-zomato-chatbot.html" class="writing-item sa" data-cat="trust">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g3a),var(--g3b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-swiggy-zomato-chatbot.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-swiggy-zomato-chatbot.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Every Loop Is a Feature. Every Denial Is a Metric.</div><div class="writing-excerpt">UX case study on Swiggy's delay loop and Zomato's vanishing order.</div><div class="writing-cat">Dark Patterns · Customer Support UX</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-esanjeevani.html" class="writing-item sa" data-cat="trust">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g5a),var(--g5b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-esanjeevani.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-esanjeevani.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">The App Asked Everything. The Doctor Asked Nothing.</div><div class="writing-excerpt">A UX story of being sick and stuck in eSanjeevani, India's free telemedicine app.</div><div class="writing-cat">Healthcare UX · Form Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-google-maps.html" class="writing-item sa" data-cat="navigation">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g1a),var(--g1b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-google-maps.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-google-maps.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Google Maps × Android Auto</div><div class="writing-excerpt">Exploring how vehicle-aware navigation could reduce cognitive load for millions of drivers.</div><div class="writing-cat">Navigation · Feature Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-micro-friction.html" class="writing-item sa" data-cat="friction">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g3a),var(--g3b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-micro-friction.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-micro-friction.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">What a Download Taught Me About Micro-Friction</div><div class="writing-excerpt">How the smallest interaction breaks trust built over months.</div><div class="writing-cat">Micro-interactions</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-rapido.html" class="writing-item sa" data-cat="friction">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g2a),var(--g2b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-rapido.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-rapido.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Rapido — Tapping for Nothing</div><div class="writing-excerpt">Dead-end screens that strand users with no way forward.</div><div class="writing-cat">Error States · Friction Audit</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-linkedin-post.html" class="writing-item sa" data-cat="friction">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g3a),var(--g3b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-linkedin-post.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-linkedin-post.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">LinkedIn — The Post That Never Appeared</div><div class="writing-excerpt">When silence is the only feedback a user gets.</div><div class="writing-cat">Feedback Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-swiggy.html" class="writing-item sa" data-cat="product">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g4a),var(--g4b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-swiggy.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-swiggy.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Swiggy Instamart — Designing for Trust</div><div class="writing-excerpt">How last-mile UX failures quietly erode hard-won trust.</div><div class="writing-cat">Trust Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-dont-care.html" class="writing-item sa" data-cat="ai">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g1a),var(--g1b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-dont-care.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-dont-care.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Designing for "I Don't Care" Users</div><div class="writing-excerpt">What happens when users don't have the motivation to engage — and how design creates pull without manipulation.</div><div class="writing-cat">Behavioural UX</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-google-stitch.html" class="writing-item sa" data-cat="friction">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g5a),var(--g5b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-google-stitch.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-google-stitch.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Google Stitch — A Small Menu, A Big Difference</div><div class="writing-excerpt">How one overlooked menu creates cascading friction.</div><div class="writing-cat">Friction Audit</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-ai-privacy.html" class="writing-item sa" data-cat="ai">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g1a),var(--g1b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-ai-privacy.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-ai-privacy.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">When AI Knows Me Too Well</div><div class="writing-excerpt">The fine line between helpful personalisation and creepy familiarity.</div><div class="writing-cat">AI Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-temporal-awareness.html" class="writing-item sa" data-cat="ai">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g2a),var(--g2b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-temporal-awareness.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-temporal-awareness.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Designing Temporal Awareness in AI Conversations</div><div class="writing-excerpt">AI products remember everything — but give almost no sense of when things happened.</div><div class="writing-cat">AI Design · UX Essay</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-wanderlog.html" class="writing-item sa" data-cat="friction">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g3a),var(--g3b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-wanderlog.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-wanderlog.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Wanderlog — Onboarding Friction</div><div class="writing-excerpt">Where new users drop off before they find value.</div><div class="writing-cat">Onboarding UX</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-whatsapp.html" class="writing-item sa" data-cat="product">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g4a),var(--g4b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-whatsapp.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-whatsapp.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">WhatsApp — Channels I Didn't Ask For</div><div class="writing-excerpt">Forced discovery inside a personal communication app.</div><div class="writing-cat">Feature Launch</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-email-ux.html" class="writing-item sa" data-cat="email">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g5a),var(--g5b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-email-ux.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-email-ux.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">Lost in the Inbox — Why Backup Reminder Emails Are Failing</div><div class="writing-excerpt">Intentional hierarchy turns ignored touchpoints into trusted ones.</div><div class="writing-cat">Email Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-norton-email.html" class="writing-item sa" data-cat="email">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g1a),var(--g1b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-norton-email.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-norton-email.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">The Cost of Ambiguity — A UX Review of Norton's Renewal Email</div><div class="writing-excerpt">When the same price appears twice — once crossed out — and what that does to user trust.</div><div class="writing-cat">Email Design · Pricing UX</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-linkedin-scheduling.html" class="writing-item sa" data-cat="friction">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g2a),var(--g2b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-linkedin-scheduling.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-linkedin-scheduling.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">LinkedIn — Reducing Friction in Scheduled Posts</div><div class="writing-excerpt">Cutting 6 steps to 3 and making a power feature feel powerful.</div><div class="writing-cat">Task Flow</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-familydose.html" class="writing-item sa" data-cat="product">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g2a),var(--g2b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-familydose.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-familydose.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">FamilyDose — Designers Can Ship. I Did.</div><div class="writing-excerpt">Designed and shipped an Android app solo — built after a sleepless night with a sick child.</div><div class="writing-cat">Product Design · Android App</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-linked.html" class="writing-item sa" data-cat="product">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g4a),var(--g4b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-linked.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-linked.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">47 Open Tabs. Zero System. So I Built One.</div><div class="writing-excerpt">The story behind linked — a private bookmark manager, built because nothing else fit.</div><div class="writing-cat">App Story · Product Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
 
     <a href="case-spendcast.html" class="writing-item sa" data-cat="product">
-      <div class="writing-thumb" style="background:linear-gradient(135deg,var(--g1a),var(--g1b))"></div>
+      <div class="writing-thumb"><img class="wt-rest" src="art/case-spendcast.png" alt="" loading="lazy" width="192" height="192"><img class="wt-play" src="art/case-spendcast.gif" alt="" loading="lazy" width="192" height="192"></div>
       <div><div class="writing-title">I Tracked My Spending for Free. Until I Didn't.</div><div class="writing-excerpt">The story behind SpendCast — tracking your own money shouldn't cost extra.</div><div class="writing-cat">App Story · Product Design</div></div>
       <svg class="writing-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
     </a>
