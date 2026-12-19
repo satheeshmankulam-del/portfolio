@@ -43,7 +43,8 @@ a{text-decoration:none;color:inherit}
 .dw-card:hover{box-shadow:0 12px 30px rgba(26,31,68,.11);transform:translateY(-4px)}
 .dw-thumb{aspect-ratio:16/10;overflow:hidden;position:relative;background:#EFEDE8}
 .dw-thumb img,.dw-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.dw-thumb video{z-index:2}
+.dw-thumb video{z-index:2;opacity:0;transition:opacity .28s ease}
+.dw-thumb.is-playing video{opacity:1}
 @media(prefers-reduced-motion:reduce){.dw-thumb video{display:none}}
 .dw-info{padding:1.2rem 1.3rem}
 .dw-badge{font-size:.68rem;font-weight:700;color:var(--muted);margin-bottom:.5rem}
@@ -91,15 +92,15 @@ footer{padding:2.5rem clamp(1.25rem,5vw,3.5rem);border-top:1px solid var(--borde
     </div>
     <div class="dw-grid">
       <a href="https://www.figma.com/community/file/1489914673071398655" target="_blank" class="dw-card sa">
-        <div class="dw-thumb"><img src="thumbs/cs-hero-kit-poster.jpg" alt="" loading="lazy" width="720" height="450"><video autoplay muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-hero-kit-poster.jpg" width="720" height="450"><source src="thumbs/cs-hero-kit.webm" type="video/webm"><source src="thumbs/cs-hero-kit.mp4" type="video/mp4"></video></div>
+        <div class="dw-thumb" data-motion><img src="thumbs/cs-hero-kit-poster.jpg" alt="" loading="lazy" width="720" height="450"><video muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-hero-kit-poster.jpg" width="720" height="450"><source src="thumbs/cs-hero-kit.webm" type="video/webm"><source src="thumbs/cs-hero-kit.mp4" type="video/mp4"></video></div>
         <div class="dw-info"><div class="dw-badge">Figma Community</div><div class="dw-name">Hero Section UI Kit</div><div class="dw-desc">10+ hero layouts — dark, light, and gradient. Fully editable, auto-layout ready.</div></div>
       </a>
       <a href="https://www.figma.com/community/file/1476584218748282617" target="_blank" class="dw-card sa">
-        <div class="dw-thumb"><img src="thumbs/cs-micro-interactions-poster.jpg" alt="" loading="lazy" width="720" height="450"><video autoplay muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-micro-interactions-poster.jpg" width="720" height="450"><source src="thumbs/cs-micro-interactions.webm" type="video/webm"><source src="thumbs/cs-micro-interactions.mp4" type="video/mp4"></video></div>
+        <div class="dw-thumb" data-motion><img src="thumbs/cs-micro-interactions-poster.jpg" alt="" loading="lazy" width="720" height="450"><video muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-micro-interactions-poster.jpg" width="720" height="450"><source src="thumbs/cs-micro-interactions.webm" type="video/webm"><source src="thumbs/cs-micro-interactions.mp4" type="video/mp4"></video></div>
         <div class="dw-info"><div class="dw-badge">Figma Community</div><div class="dw-name">Micro-Interaction Patterns</div><div class="dw-desc">Toggle states, button feedback, and hover effects — ready to copy into any project.</div></div>
       </a>
       <a href="https://www.figma.com/community/file/1474088349610613195" target="_blank" class="dw-card sa">
-        <div class="dw-thumb"><img src="thumbs/cs-pricing-poster.jpg" alt="" loading="lazy" width="720" height="450"><video autoplay muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-pricing-poster.jpg" width="720" height="450"><source src="thumbs/cs-pricing.webm" type="video/webm"><source src="thumbs/cs-pricing.mp4" type="video/mp4"></video></div>
+        <div class="dw-thumb" data-motion><img src="thumbs/cs-pricing-poster.jpg" alt="" loading="lazy" width="720" height="450"><video muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-pricing-poster.jpg" width="720" height="450"><source src="thumbs/cs-pricing.webm" type="video/webm"><source src="thumbs/cs-pricing.mp4" type="video/mp4"></video></div>
         <div class="dw-info"><div class="dw-badge">Figma Community</div><div class="dw-name">Pricing Page Layouts</div><div class="dw-desc">8 pricing table designs — SaaS, freemium, usage-based, and enterprise.</div></div>
       </a>
     </div>
@@ -112,15 +113,15 @@ footer{padding:2.5rem clamp(1.25rem,5vw,3.5rem);border-top:1px solid var(--borde
     </div>
     <div class="dw-grid">
       <a href="lottie-system-state.html" class="dw-card sa">
-        <div class="dw-thumb"><img src="thumbs/cs-system-state-poster.jpg" alt="" loading="lazy" width="720" height="450"><video autoplay muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-system-state-poster.jpg" width="720" height="450"><source src="thumbs/cs-system-state.webm" type="video/webm"><source src="thumbs/cs-system-state.mp4" type="video/mp4"></video></div>
+        <div class="dw-thumb" data-motion><img src="thumbs/cs-system-state-poster.jpg" alt="" loading="lazy" width="720" height="450"><video muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-system-state-poster.jpg" width="720" height="450"><source src="thumbs/cs-system-state.webm" type="video/webm"><source src="thumbs/cs-system-state.mp4" type="video/mp4"></video></div>
         <div class="dw-info"><div class="dw-badge">Lottie &middot; 9 animations</div><div class="dw-name">System State &amp; Data Management</div><div class="dw-desc">Empty states, error screens and progress moments &mdash; a disk filling up, a backup running, a file that will not open.</div></div>
       </a>
       <a href="lottie-financial-empty-states.html" class="dw-card sa">
-        <div class="dw-thumb"><img src="thumbs/cs-financial-poster.jpg" alt="" loading="lazy" width="720" height="450"><video autoplay muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-financial-poster.jpg" width="720" height="450"><source src="thumbs/cs-financial.webm" type="video/webm"><source src="thumbs/cs-financial.mp4" type="video/mp4"></video></div>
+        <div class="dw-thumb" data-motion><img src="thumbs/cs-financial-poster.jpg" alt="" loading="lazy" width="720" height="450"><video muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-financial-poster.jpg" width="720" height="450"><source src="thumbs/cs-financial.webm" type="video/webm"><source src="thumbs/cs-financial.mp4" type="video/mp4"></video></div>
         <div class="dw-info"><div class="dw-badge">Lottie &middot; 5 animations</div><div class="dw-name">Financial App: Empty States</div><div class="dw-desc">The screens a finance app shows before there is anything to show &mdash; no transactions, no card linked, no budget set.</div></div>
       </a>
       <a href="lottie-space-icons.html" class="dw-card sa">
-        <div class="dw-thumb"><img src="thumbs/cs-space-icons-poster.jpg" alt="" loading="lazy" width="720" height="450"><video autoplay muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-space-icons-poster.jpg" width="720" height="450"><source src="thumbs/cs-space-icons.webm" type="video/webm"><source src="thumbs/cs-space-icons.mp4" type="video/mp4"></video></div>
+        <div class="dw-thumb" data-motion><img src="thumbs/cs-space-icons-poster.jpg" alt="" loading="lazy" width="720" height="450"><video muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-space-icons-poster.jpg" width="720" height="450"><source src="thumbs/cs-space-icons.webm" type="video/webm"><source src="thumbs/cs-space-icons.mp4" type="video/mp4"></video></div>
         <div class="dw-info"><div class="dw-badge">Lottie &middot; 5 animations</div><div class="dw-name">Space Icons (Stroke Based)</div><div class="dw-desc">A comet streaking past, a telescope tilting, a galaxy turning. One stroke weight across the set.</div></div>
       </a>
     </div>
@@ -133,7 +134,7 @@ footer{padding:2.5rem clamp(1.25rem,5vw,3.5rem);border-top:1px solid var(--borde
     </div>
     <div class="dw-grid">
       <a href="figma-prototypes.html" class="dw-card sa">
-        <div class="dw-thumb"><img src="thumbs/cs-nexa-poster.jpg" alt="" loading="lazy" width="720" height="450"><video autoplay muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-nexa-poster.jpg" width="720" height="450"><source src="thumbs/cs-nexa.webm" type="video/webm"><source src="thumbs/cs-nexa.mp4" type="video/mp4"></video></div>
+        <div class="dw-thumb" data-motion><img src="thumbs/cs-nexa-poster.jpg" alt="" loading="lazy" width="720" height="450"><video muted loop playsinline preload="none" aria-hidden="true" poster="thumbs/cs-nexa-poster.jpg" width="720" height="450"><source src="thumbs/cs-nexa.webm" type="video/webm"><source src="thumbs/cs-nexa.mp4" type="video/mp4"></video></div>
         <div class="dw-info"><div class="dw-badge">Design System · Prototype</div><div class="dw-name">NEXA AI Website</div><div class="dw-desc">Full token architecture, component library, and an interactive clickable prototype.</div></div>
       </a>
     </div>
@@ -146,6 +147,71 @@ footer{padding:2.5rem clamp(1.25rem,5vw,3.5rem);border-top:1px solid var(--borde
 <script>
 const saObs=new IntersectionObserver(e=>e.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');saObs.unobserve(en.target)}}),{threshold:.08});
 document.querySelectorAll('.sa').forEach(el=>saObs.observe(el));
+</script>
+
+<script>
+/* Thumbnail motion.
+   Desktop (real hover): play on hover / keyboard focus.
+   Touch: no hover exists, so the item nearest the middle of the screen plays,
+          one at a time. Article GIFs are not even downloaded until then.
+   Off entirely for reduced-motion and Data Saver. */
+(function(){
+  var mq = window.matchMedia;
+  if (!mq) return;
+  if (mq('(prefers-reduced-motion: reduce)').matches) return;
+  var c = navigator.connection;
+  if (c && (c.saveData || /^(slow-)?2g$/.test(c.effectiveType || ''))) return;
+
+  var items = [].slice.call(document.querySelectorAll('[data-motion]'));
+  if (!items.length) return;
+
+  function start(el){
+    if (el.dataset.on) return;
+    el.dataset.on = '1';
+    var g = el.querySelector('.wt-play');
+    if (g && !g.getAttribute('src') && g.dataset.src) g.setAttribute('src', g.dataset.src);
+    var v = el.querySelector('video');
+    if (v) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+    el.classList.add('is-playing');
+  }
+  function stop(el){
+    if (!el.dataset.on) return;
+    delete el.dataset.on;
+    var v = el.querySelector('video');
+    if (v) v.pause();
+    el.classList.remove('is-playing');
+  }
+
+  if (mq('(hover: hover) and (pointer: fine)').matches) {
+    items.forEach(function(el){
+      var t = el.closest('a') || el;
+      t.addEventListener('mouseenter', function(){ start(el); });
+      t.addEventListener('mouseleave', function(){ stop(el); });
+      t.addEventListener('focusin',    function(){ start(el); });
+      t.addEventListener('focusout',   function(){ stop(el); });
+    });
+    return;
+  }
+
+  var active = null, timer = null;
+  function pick(){
+    timer = null;
+    var mid = window.innerHeight / 2, best = null, bd = Infinity;
+    for (var i = 0; i < items.length; i++){
+      var r = items[i].getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      var d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bd) { bd = d; best = items[i]; }
+    }
+    if (best !== active) { if (active) stop(active); active = best; if (active) start(active); }
+  }
+  /* wait until scrolling settles, so rows flown past never fetch their GIF */
+  function onScroll(){ if (timer) clearTimeout(timer); timer = setTimeout(pick, 140); }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll, {passive:true});
+  addEventListener('pageshow', onScroll);
+  pick();
+})();
 </script>
 </body>
 </html>
