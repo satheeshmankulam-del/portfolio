@@ -185,6 +185,64 @@ a{text-decoration:none;color:inherit}
 
     <p class="sa">That's it. Four things and a constraint.</p>
 
+  <h2>Four things, in the order they arrived</h2>
+
+  <p>Not at once. The first build did one of them, and each of the others had to argue its way in.</p>
+
+  <h3>V1 — a total and a list</h3>
+
+  <div class="art-img natural sa"><img src="rd/sc-01-v1.webp" alt="V1 — Home, Add expense, Categories" loading="lazy"></div>
+  <p class="art-cap">V1 — Home, Add expense, Categories</p>
+
+  <p>Amount is the first field, because you open this standing at a counter with a receipt in your hand. The number is the thing you are about to forget, so it gets focus and the keypad opens on it.</p>
+
+  <p>Six categories, fixed, no setup wizard. Every budgeting app I abandoned had opened with a category tree — twenty minutes in I had a taxonomy and no entries. Six means the first expense is logged in under ten seconds.</p>
+
+  <p>No budgets in V1, deliberately. A budget you have not kept yet is fiction. No income either, because the first question was where money went, not what came in.</p>
+
+  <h3>V2 — income, budgets, and a chart</h3>
+
+  <div class="art-img natural sa"><img src="rd/sc-02-v2.webp" alt="V2 — Dashboard with income and budgets, filtered expenses, Insights" loading="lazy"></div>
+  <p class="art-cap">V2 — Dashboard with income and budgets, filtered expenses, Insights</p>
+
+  <p>V1 could tell you what you spent. It could not tell you whether that was a lot. <strong>Spent is a fact; left is a decision</strong> — ₹31k is either fine or alarming depending entirely on what came in, and only income beside the total makes the headline mean anything.</p>
+
+  <p>Budget bars carry three states rather than a number: green under 75%, amber past it, red at the line. You read a column of bars in about a second and a column of percentages one at a time. The figure stays there for anyone who wants it.</p>
+
+  <p>Filters became chips at the top of the list rather than a button that opens a sheet. A filter behind a button gets used once; a row of chips gets used constantly, and it shows its own state without being opened.</p>
+
+  <h3>Where it is now</h3>
+
+  <div class="art-img natural sa"><img src="rd/sc-03-current.webp" alt="SpendCast 9.17 — Dashboard, Expenses, Insights, Categories, Settings" loading="lazy"></div>
+  <p class="art-cap">SpendCast 9.17 — Dashboard, Expenses, Insights, Categories, Settings</p>
+
+  <p>The biggest change since V2 is not a feature, it is a placement. The budget moved onto every expense row — "Groceries 31% of budget" sits under each entry. The budget stopped being a screen you visit and became a fact attached to the thing you just bought.</p>
+
+  <p>Carry-over was the hard one. Money left at the end of a month is not spent and it is not income, so it gets its own card rather than being folded into either total. Quietly adding it to income would overstate what you earn, which is exactly the kind of flattering arithmetic a money app should refuse to do.</p>
+
+  <p>And wallets instead of accounts — named, local, each with its own categories and goals. It covers shared and personal money without asking anyone to sign in.</p>
+
+  <h3>One screen, three versions</h3>
+
+  <div class="art-img natural sa"><img src="rd/sc-04-evolution.webp" alt="The home screen at V1, V2 and 9.17" loading="lazy"></div>
+  <p class="art-cap">The home screen at V1, V2 and 9.17</p>
+
+  <p>The month total is first in all three, in the same monospace, at roughly the same size. The add button never moves. Someone who used V1 can open 9.17 and still know where to look.</p>
+
+  <p>What grew is the block above the list — one number became five. Each earned its place by answering something the previous version left open. The cost is real though: in V1 the first expense row sat two-thirds up the screen, and in 9.17 it is below the fold. That is the trade for context, and it is the thing the next release will have to argue with.</p>
+
+  <h3>What held, and what I changed my mind about</h3>
+
+  <div class="art-img natural sa"><img src="rd/sc-05-held.webp" alt="Decisions that held since V1, and the three changed on purpose" loading="lazy"></div>
+  <p class="art-cap">Decisions that held since V1, and the three changed on purpose</p>
+
+  <p>There is a clean split. <strong>Everything that held protects the ten seconds it takes to log a spend</strong> — a total then a list, the add button under your thumb, six categories out of the box, monospace figures. <strong>Everything that changed is about reading the data afterwards</strong> — day grouping, budgets on every row, separate wallets.</p>
+
+  <p>Entry was solved in V1. Interpretation took everything since.</p>
+
+  <p>The no-paywall constraint turned out to matter more than I expected, and not for the reason I set it. Because nothing could ever be locked, no feature was designed to be worth locking. Budgets, insights, wallets and goals all had to justify themselves as useful rather than as upgrade bait — which is a surprisingly good filter to build under.</p>
+
+
     <p class="sa">I built it the same way I've built my other apps — React + Vite + Capacitor + Android Studio, with Claude as my coding partner. I've written about this workflow before, when I shipped FamilyDose. I describe what I want in plain language. Claude writes the code. When something breaks — and it always breaks somewhere — I describe what went wrong and we fix it together.</p>
 
     <p class="sa">My wife tested it. She always does. She'll find every edge case I convinced myself was an edge case. The quick calculator was her idea. <em>"Sometimes I just need to split a bill. I don't want to leave the app to do maths."</em></p>
