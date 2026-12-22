@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.setAttribute("data-theme","light");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Seven Versions In, The First Screen Never Moved — Satheesh Mankulam</title>
+<style>
+:root{--blue:#0061FF;--blue-d:#0050CC;--blue-10:rgba(0,97,255,.12);--blue-25:rgba(0,97,255,.28);--yellow:#FFD166;--mint:#06D6A0;--font:'Helvetica Neue',Helvetica,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[data-theme="dark"]{--bg:#0C0C10;--bg-card:#141418;--bg-el:#1C1C24;--bg-hover:#22222C;--text:#ECECF4;--muted:#7A7A90;--subtle:#3C3C50;--border:rgba(255,255,255,.07);--shadow:0 8px 32px rgba(0,0,0,.5);--card-border:rgba(255,255,255,.07)}
+[data-theme="light"]{--bg:#F2F3F7;--bg-card:#FFFFFF;--bg-el:#EAEAF4;--bg-hover:#E0E0EE;--text:#1A1A2E;--muted:#5C5C74;--subtle:#ABABC4;--border:rgba(0,0,0,.08);--shadow:0 8px 32px rgba(0,0,0,.1);--card-border:rgba(0,0,0,.07)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:var(--bg-card);border-bottom:1px solid var(--border);padding:.75rem clamp(1.25rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:background .3s,border-color .3s}
+.topbar-left{display:flex;align-items:center;gap:.75rem}
+.topbar-home{font-size:.78rem;font-weight:700;color:var(--muted);transition:color .2s;display:flex;align-items:center;gap:.35rem}
+.topbar-home:hover{color:var(--blue)}
+.topbar-sep{color:var(--subtle);font-size:.75rem}
+.topbar-label{font-size:.75rem;font-weight:500;color:var(--muted)}
+.topbar-actions{display:flex;align-items:center;gap:.5rem}
+.topbar-btn{display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;padding:.38rem .8rem;border-radius:7px;transition:all .2s;cursor:pointer;border:none;font-family:var(--font)}
+.topbar-theme{background:var(--bg-el);color:var(--muted);border:1px solid var(--border)}
+.topbar-theme:hover{color:var(--text);background:var(--bg-hover)}
+.topbar-play{background:var(--blue);color:#fff}
+.topbar-play:hover{background:var(--blue-d)}
+.article-wrap{max-width:680px;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) clamp(1.25rem,5vw,2rem) clamp(3rem,6vw,5rem)}
+.art-eyebrow{display:flex;align-items:center;gap:.5rem;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem}
+.art-eye-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.art-tag{font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blue-10);padding:.1rem .5rem;border-radius:100px}
+.art-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;letter-spacing:-.022em;color:var(--text);margin-bottom:.75rem}
+.art-title em{font-style:normal;color:var(--blue)}
+.art-subtitle{font-size:1rem;color:var(--muted);line-height:1.65;margin-bottom:1.75rem;font-weight:400}
+.art-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+.art-author{display:flex;align-items:center;gap:.6rem}
+.art-avatar{width:32px;height:32px;border-radius:8px;overflow:hidden;flex-shrink:0}
+.art-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.art-author-name{font-size:.82rem;font-weight:700;color:var(--text)}
+.art-author-role{font-size:.7rem;color:var(--muted)}
+.art-meta-right{display:flex;align-items:center;gap:.75rem;margin-left:auto;flex-wrap:wrap}
+.art-meta-item{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:.3rem}
+.art-fig{margin:2rem 0}
+.art-fig img,.art-fig video{width:100%;height:auto;border-radius:14px;display:block}
+.art-figcap{font-size:.78rem;color:var(--subtle);text-align:center;margin-top:.6rem;line-height:1.5}
+.art-body{font-size:.97rem;line-height:1.88;color:var(--muted)}
+.art-body p{margin-bottom:1.4rem}
+.art-body p:last-child{margin-bottom:0}
+.art-body strong{color:var(--text);font-weight:700}
+.art-body em{font-style:italic}
+.art-lead{font-size:1.08rem;color:var(--text);line-height:1.8;font-weight:400;margin-bottom:1.5rem}
+.art-h2{font-size:1.2rem;font-weight:700;color:var(--text);letter-spacing:-.01em;margin:2.5rem 0 .9rem;padding-top:.5rem}
+.art-hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+.art-quote{border-left:2px solid var(--blue);padding:.75rem 1.25rem;margin:1.75rem 0;background:var(--blue-10);border-radius:0 10px 10px 0}
+.art-quote p{font-size:.97rem;font-style:italic;color:var(--text);line-height:1.75;margin:0}
+.art-callout{background:rgba(0,97,255,.06);border:1px solid rgba(0,97,255,.15);border-radius:14px;padding:1.4rem 1.6rem;margin:2rem 0}
+.art-callout-eye{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.55rem}
+.art-callout p{font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:.75rem}
+.art-callout p:last-child{margin-bottom:0}
+.art-callout strong{color:var(--text)}
+.art-honest{background:rgba(255,209,102,.05);border:1px solid rgba(255,209,102,.2);border-radius:14px;padding:1.2rem 1.5rem;margin:1.5rem 0}
+.art-honest p{font-size:.86rem;color:var(--muted);line-height:1.8;margin:0}
+.art-honest strong{color:var(--text)}
+.art-cta{background:var(--bg-el);border:1px solid var(--card-border);border-radius:18px;padding:1.75rem 2rem;margin-top:3rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.art-cta-text .label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.art-cta-text .title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.art-cta-text .sub{font-size:.8rem;color:var(--muted)}
+.art-cta-btns{display:flex;gap:.5rem;flex-wrap:wrap;flex-shrink:0}
+.cta-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:700;padding:.5rem 1rem;border-radius:8px;transition:all .2s;font-family:var(--font);border:none;cursor:pointer}
+.cta-btn-primary{background:var(--blue);color:#fff}.cta-btn-primary:hover{background:var(--blue-d)}
+.cta-btn-ghost{background:var(--bg-hover);color:var(--muted);border:1px solid var(--border)}.cta-btn-ghost:hover{color:var(--text)}
+.art-related{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.art-related-label{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.art-related-label::before{content:'';width:20px;height:1px;background:var(--subtle)}
+.related-links{display:flex;gap:.6rem;flex-wrap:wrap}
+.related-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:var(--muted);background:var(--bg-el);border:1px solid var(--border);padding:.4rem .85rem;border-radius:8px;transition:all .2s}
+.related-link:hover{color:var(--blue);border-color:var(--blue-25);background:var(--blue-10)}
+@media(max-width:600px){.art-title{font-size:1.65rem}.art-cta{flex-direction:column;align-items:flex-start}.topbar-label{display:none}.art-meta-right{margin-left:0;width:100%}}
+
+/* ===== NAVY DESIGN SYSTEM OVERRIDE — matches index.html ===== */
+:root{--font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--blue:#1A1F44;--blue-d:#2A3266;--blue-10:rgba(26,31,68,.08);--blue-25:rgba(26,31,68,.22);--mint:#5FA98A;--yellow:#D9A54A;--purple:#7C5CFC}
+[data-theme="light"]{--bg:#FFFFFF;--bg-card:#FFFFFF;--bg-el:#F7F7FA;--bg-hover:#EFEFF4;--text:#1A1F44;--muted:#565C82;--subtle:#8A8FB0;--border:rgba(26,31,68,.1);--blockquote-border:#1A1F44;--card-border:rgba(26,31,68,.1);--shadow:0 8px 32px rgba(26,31,68,.08)}
+
+</style>
+<!-- Microsoft Clarity — heatmaps & session recordings. Replace ygypbst024 with your Clarity project ID. -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "ygypbst024");
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="index.html" class="topbar-home">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M2 6L8 1l6 5v8a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/></svg>
+      Satheesh Mankulam
+    </a>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-label">RotaWake — Article</span>
+  </div>
+  <div class="topbar-actions">
+    
+    <a href="https://play.google.com/store/apps/details?id=com.satheesh.roster" target="_blank" class="topbar-btn topbar-play">
+      ↗ Google Play
+    </a>
+  </div>
+</header>
+
+<article class="article-wrap">
+
+  <div class="art-eyebrow">
+    <div class="art-eye-dot"></div>
+    Case Study
+    <span class="art-tag">App Story</span>
+    <span class="art-tag">Design Process</span>
+  </div>
+
+  <h1 class="art-title">Seven Versions In,<br><em>The First Screen Never Moved.</em></h1>
+  <p class="art-subtitle">The design story behind RotaWake — a shift calendar built around one question a rota app has to answer in three seconds.</p>
+
+  <div class="art-meta">
+    <div class="art-author">
+      <div class="art-avatar"><img src="satheesh-photo.jpg" alt="Satheesh Mankulam"></div>
+      <div>
+        <div class="art-author-name">Satheesh Mankulam</div>
+        <div class="art-author-role">Product Designer · Bangalore</div>
+      </div>
+    </div>
+    <div class="art-meta-right">
+      <span class="art-meta-item">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" style="width:12px;height:12px"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l2.5 2.5"/></svg>
+        6 min read
+      </span>
+      <span class="art-meta-item">2026</span>
+      <a href="https://play.google.com/store/apps/details?id=com.satheesh.roster" target="_blank" class="art-meta-item" style="color:var(--blue);font-weight:700">Download on Play ↗</a>
+    </div>
+  </div>
+
+  <div class="art-body">
+
+    <p class="art-lead">A rota is the one document a shift worker checks more than any other, and almost nobody has a good way to read it. Mine was a photo of a laminated sheet on a noticeboard, taken at an angle, two months out of date.</p>
+
+    <p><strong>RotaWake started as a calendar and nothing else.</strong></p>
+
+    <p>Not a scheduling tool, not a team product, not something an employer rolls out. One person, one rota, one month on screen — because the question a shift worker actually gets asked is never "what are your next five shifts?" It is "are you free on the 14th?"</p>
+
+    <p>A list answers the first question. Only a month grid answers the second. That distinction decided the first screen, and the first screen has survived seven versions unchanged.</p>
+
+    <p class="art-h2">V1 — a month, two shift types, one tap each</p>
+
+    <div class="art-fig"><img src="rd/rw-01-v1.webp" alt="V1 — the calendar grid and the two default shift types" loading="lazy"></div>
+    <p class="art-figcap">V1 — the calendar grid and the two default shift types</p>
+
+    <p>Everything a rotational worker does in a paper diary, and nothing else. No pay, no overtime, no export, no reminders. Each of those was a guess about what shift workers wanted, and shipping without them made the first round of feedback about the calendar itself rather than about a feature list.</p>
+
+    <p><strong>A letter, not a colour.</strong> Each day carries a D or an N inside the colour chip rather than relying on colour alone. Colour is the fast read; the letter is the one that still works for a colour-blind user, in sunlight, and in a screenshot sent to a partner. It is the single smallest decision in the app and the one I would defend hardest.</p>
+
+    <p><strong>Two shift types, already defined.</strong> Setup is where rota apps lose people. V1 shipped with Day and Night in place and an Add button underneath, so the first launch had something to tap rather than a form to complete.</p>
+
+    <p>The test it had to pass: open the app, answer "am I working on the 14th?", close it. Under three seconds, one hand, no scrolling. Every feature since has had to leave that path untouched.</p>
+
+    <p class="art-h2">V2 — the version that made it a product</p>
+
+    <div class="art-fig"><img src="rd/rw-02-v2.webp" alt="V2 — pattern engine, next-shift card, and the reports screen" loading="lazy"></div>
+    <p class="art-figcap">V2 — the pattern engine, the next-shift card, and reports</p>
+
+    <p>V1 proved the grid worked and exposed the real cost of it. A four-on-four-off worker was tapping around ninety days a year to tell the app something it could have worked out from one sentence.</p>
+
+    <p><strong>The pattern is a sentence.</strong> "4 on / 4 off" and a start date. The dots underneath are the whole explanation — filled for on, empty for off. I sketched a rota builder with drag handles first. It was more capable and it moved setup straight back to the place V1 was trying to escape.</p>
+
+    <p><strong>A pattern that can be overruled.</strong> Any day tapped by hand wins and stays. Real rotas get swapped, covered and cancelled; a pattern that silently overwrote those edits would have been worse than no pattern at all.</p>
+
+    <p><strong>Next shift, not today's.</strong> The card counts down to the next shift rather than describing the current one. On a night rota, "today" is ambiguous by definition — the shift that starts tonight belongs to tomorrow's date and yesterday's sleep.</p>
+
+    <p><strong>Pay arrived last, not first.</strong> Earnings is the feature that sells a rota app and the one that needs the most trust in the hours underneath it. It shipped only after hours and overtime had been checked against real payslips for a full cycle.</p>
+
+    <p class="art-h2">Where it is now</p>
+
+    <div class="art-fig"><img src="rd/rw-03-current.webp" alt="Version 2.7 — calendar, reports, year view, settings, and the Pro screen" loading="lazy"></div>
+    <p class="art-figcap">Version 2.7 — calendar, reports, year view, settings, and Reports before Pro</p>
+
+    <p><strong>The partner rota is an underline.</strong> The most-requested feature turned out not to be about the user's own shifts at all — it was about seeing when they and someone else were off together. A second person's shifts sit as thin amber rules under the dates: enough to see the overlap, not enough to compete with your own rota. Two equal-weight calendars would have made the main screen something to decode.</p>
+
+    <p><strong>A tag says why, not what.</strong> The shift badge already says what you are working. A note on a day exists to record <em>why</em> it looks the way it does — covering, swapped, called in. Keeping those two separate stopped notes turning into a second, informal shift system.</p>
+
+    <p><strong>The paywall shows the shape.</strong> Reports blurs behind one line and one price. You can see there is a real screen underneath, read what it does, and decide once. No trial countdown, no repeat prompt, and no feature ever stripped out of the free app to create the tier — Pro shipped in the first public release precisely so nothing had to be taken away later.</p>
+
+    <p class="art-h2">How it changed, version by version</p>
+
+    <div class="art-fig"><img src="rd/rw-04-evolution.webp" alt="Every RotaWake release from V1 to 2.7" loading="lazy"></div>
+    <p class="art-figcap">Every release from V1 to 2.7 — the two drawn in full are marked</p>
+
+    <p>Read down the right-hand column and the same decision repeats: the calendar screen absorbs almost nothing. New capability goes into its own tab, behind its own entry point, or under an existing control. Year view is the clearest example — twelve months on one screen answers a question the month grid structurally cannot, so it went behind a button on the calendar rather than inside it.</p>
+
+    <p class="art-h2">What held, and what I changed my mind about</p>
+
+    <div class="art-fig"><img src="rd/rw-05-held.webp" alt="Decisions that held since V1, and five changed on purpose" loading="lazy"></div>
+    <p class="art-figcap">Decisions that held since V1, and five changed on purpose</p>
+
+    <p>The constants are all about the first three seconds: the grid, the letter badges, no account, reminders off. The reversals are all about what happens after someone has used the app for a month.</p>
+
+    <p><strong>One pay rate became several.</strong> A single rate produced a number close enough to look right and wrong often enough to be useless. Pay only became trustworthy once weekend and bank-holiday rates were modelled — the exceptions are the whole point of shift pay.</p>
+
+    <p><strong>Reminders still ship off.</strong> Off by default, in Settings, where the user turns them on. The app has never opened with a notification permission prompt, and it never will. An app asking for a permission before it has shown you anything is asking for trust it has not earned.</p>
+
+    <p><strong>And the app changed its name.</strong> Two other Play Store apps appeared under the old one during testing. Renaming across the app, the listing, the creatives, the website and the privacy page cost a release and removed a permanent source of confusion. Doing it in one pass, rather than leaving a trail of half-renamed surfaces, was the only part of that I got right first time.</p>
+
+    <hr class="art-hr">
+
+    <p class="art-h2">The thing I keep coming back to</p>
+
+    <p>A rota is a record of where a person will physically be for the next six months. That was a design constraint before it was a privacy line — and once the data stays on the device, there is no sync layer to design around, no account to recover, and no server to keep running.</p>
+
+    <p>Both export routes point outward on purpose. CSV settles a payslip dispute with a file rather than a screenshot. "Add this month to my calendar" puts the rota where the rest of someone's life already is. The rota belongs to the worker, not to the app holding it.</p>
+
+    <div class="art-quote">
+      <p>RotaWake is live on the Play Store. Free calendar, one-time Pro unlock, no account, nothing leaves your phone.</p>
+    </div>
+
+
+  </div>
+
+  <!-- CTA -->
+  <div class="art-cta">
+    <div class="art-cta-text">
+      <div class="label">Free on Google Play</div>
+      <div class="title">RotaWake</div>
+      <div class="sub">Shift pattern calendar. Free, offline, no account. One-time Pro unlock.</div>
+    </div>
+    <div class="art-cta-btns">
+      <a href="https://play.google.com/store/apps/details?id=com.satheesh.roster" target="_blank" class="cta-btn cta-btn-primary">↗ Download App</a>
+      <a href="https://rotawake.netlify.app/" target="_blank" rel="noopener" class="cta-btn cta-btn-ghost">↗ Website</a>
+      <a href="index.html#app" class="cta-btn cta-btn-ghost">← All Apps</a>
+    </div>
+  </div>
+
+  <!-- Related -->
+  <div class="art-related">
+    <div class="art-related-label">More from Satheesh</div>
+    <div class="related-links">
+      <a href="case-familydose.html" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
+        FamilyDose Story
+      </a>
+      <a href="case-noctuna.html" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
+        Noctuna Story
+      </a>
+      <a href="https://medium.com/@satheesh.mankulam" target="_blank" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><path d="M12 2H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg>
+        Medium
+      </a>
+      <a href="index.html#app" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><rect x="4" y="1" width="8" height="14" rx="2"/><line x1="8" y1="12" x2="8.01" y2="12"/></svg>
+        All Apps
+      </a>
+    </div>
+  </div>
+
+</article>
+
+<script>
+const sun=`<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+const moon=`<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>`;
+
+</script>
+</body>
+</html>

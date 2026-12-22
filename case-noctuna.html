@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.setAttribute("data-theme","light");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>My Daughter Asked for Stories About Her Favourite Animals — Satheesh Mankulam</title>
+<style>
+:root{--blue:#0061FF;--blue-d:#0050CC;--blue-10:rgba(0,97,255,.12);--blue-25:rgba(0,97,255,.28);--yellow:#FFD166;--mint:#06D6A0;--font:'Helvetica Neue',Helvetica,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+[data-theme="dark"]{--bg:#0C0C10;--bg-card:#141418;--bg-el:#1C1C24;--bg-hover:#22222C;--text:#ECECF4;--muted:#7A7A90;--subtle:#3C3C50;--border:rgba(255,255,255,.07);--shadow:0 8px 32px rgba(0,0,0,.5);--card-border:rgba(255,255,255,.07)}
+[data-theme="light"]{--bg:#F2F3F7;--bg-card:#FFFFFF;--bg-el:#EAEAF4;--bg-hover:#E0E0EE;--text:#1A1A2E;--muted:#5C5C74;--subtle:#ABABC4;--border:rgba(0,0,0,.08);--shadow:0 8px 32px rgba(0,0,0,.1);--card-border:rgba(0,0,0,.07)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+.topbar{position:sticky;top:0;z-index:100;background:var(--bg-card);border-bottom:1px solid var(--border);padding:.75rem clamp(1.25rem,5vw,4rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;transition:background .3s,border-color .3s}
+.topbar-left{display:flex;align-items:center;gap:.75rem}
+.topbar-home{font-size:.78rem;font-weight:700;color:var(--muted);transition:color .2s;display:flex;align-items:center;gap:.35rem}
+.topbar-home:hover{color:var(--blue)}
+.topbar-sep{color:var(--subtle);font-size:.75rem}
+.topbar-label{font-size:.75rem;font-weight:500;color:var(--muted)}
+.topbar-actions{display:flex;align-items:center;gap:.5rem}
+.topbar-btn{display:flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;padding:.38rem .8rem;border-radius:7px;transition:all .2s;cursor:pointer;border:none;font-family:var(--font)}
+.topbar-theme{background:var(--bg-el);color:var(--muted);border:1px solid var(--border)}
+.topbar-theme:hover{color:var(--text);background:var(--bg-hover)}
+.topbar-play{background:var(--blue);color:#fff}
+.topbar-play:hover{background:var(--blue-d)}
+.article-wrap{max-width:680px;margin:0 auto;padding:clamp(2.5rem,6vw,4.5rem) clamp(1.25rem,5vw,2rem) clamp(3rem,6vw,5rem)}
+.art-eyebrow{display:flex;align-items:center;gap:.5rem;font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem}
+.art-eye-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);flex-shrink:0}
+.art-tag{font-size:.58rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);background:var(--blue-10);padding:.1rem .5rem;border-radius:100px}
+.art-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.1;letter-spacing:-.022em;color:var(--text);margin-bottom:.75rem}
+.art-title em{font-style:normal;color:var(--blue)}
+.art-subtitle{font-size:1rem;color:var(--muted);line-height:1.65;margin-bottom:1.75rem;font-weight:400}
+.art-meta{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+.art-author{display:flex;align-items:center;gap:.6rem}
+.art-avatar{width:32px;height:32px;border-radius:8px;overflow:hidden;flex-shrink:0}
+.art-avatar img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.art-author-name{font-size:.82rem;font-weight:700;color:var(--text)}
+.art-author-role{font-size:.7rem;color:var(--muted)}
+.art-meta-right{display:flex;align-items:center;gap:.75rem;margin-left:auto;flex-wrap:wrap}
+.art-meta-item{font-size:.72rem;color:var(--muted);display:flex;align-items:center;gap:.3rem}
+.art-fig{margin:2rem 0}
+.art-fig img,.art-fig video{width:100%;height:auto;border-radius:14px;display:block}
+.art-figcap{font-size:.78rem;color:var(--subtle);text-align:center;margin-top:.6rem;line-height:1.5}
+.art-body{font-size:.97rem;line-height:1.88;color:var(--muted)}
+.art-body p{margin-bottom:1.4rem}
+.art-body p:last-child{margin-bottom:0}
+.art-body strong{color:var(--text);font-weight:700}
+.art-body em{font-style:italic}
+.art-lead{font-size:1.08rem;color:var(--text);line-height:1.8;font-weight:400;margin-bottom:1.5rem}
+.art-h2{font-size:1.2rem;font-weight:700;color:var(--text);letter-spacing:-.01em;margin:2.5rem 0 .9rem;padding-top:.5rem}
+.art-hr{border:none;border-top:1px solid var(--border);margin:2.5rem 0}
+.art-quote{border-left:2px solid var(--blue);padding:.75rem 1.25rem;margin:1.75rem 0;background:var(--blue-10);border-radius:0 10px 10px 0}
+.art-quote p{font-size:.97rem;font-style:italic;color:var(--text);line-height:1.75;margin:0}
+.art-callout{background:rgba(0,97,255,.06);border:1px solid rgba(0,97,255,.15);border-radius:14px;padding:1.4rem 1.6rem;margin:2rem 0}
+.art-callout-eye{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:.55rem}
+.art-callout p{font-size:.88rem;color:var(--muted);line-height:1.8;margin-bottom:.75rem}
+.art-callout p:last-child{margin-bottom:0}
+.art-callout strong{color:var(--text)}
+.art-honest{background:rgba(255,209,102,.05);border:1px solid rgba(255,209,102,.2);border-radius:14px;padding:1.2rem 1.5rem;margin:1.5rem 0}
+.art-honest p{font-size:.86rem;color:var(--muted);line-height:1.8;margin:0}
+.art-honest strong{color:var(--text)}
+.art-cta{background:var(--bg-el);border:1px solid var(--card-border);border-radius:18px;padding:1.75rem 2rem;margin-top:3rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.art-cta-text .label{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.art-cta-text .title{font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.art-cta-text .sub{font-size:.8rem;color:var(--muted)}
+.art-cta-btns{display:flex;gap:.5rem;flex-wrap:wrap;flex-shrink:0}
+.cta-btn{display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:700;padding:.5rem 1rem;border-radius:8px;transition:all .2s;font-family:var(--font);border:none;cursor:pointer}
+.cta-btn-primary{background:var(--blue);color:#fff}.cta-btn-primary:hover{background:var(--blue-d)}
+.cta-btn-ghost{background:var(--bg-hover);color:var(--muted);border:1px solid var(--border)}.cta-btn-ghost:hover{color:var(--text)}
+.art-related{margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.art-related-label{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.art-related-label::before{content:'';width:20px;height:1px;background:var(--subtle)}
+.related-links{display:flex;gap:.6rem;flex-wrap:wrap}
+.related-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.78rem;font-weight:600;color:var(--muted);background:var(--bg-el);border:1px solid var(--border);padding:.4rem .85rem;border-radius:8px;transition:all .2s}
+.related-link:hover{color:var(--blue);border-color:var(--blue-25);background:var(--blue-10)}
+@media(max-width:600px){.art-title{font-size:1.65rem}.art-cta{flex-direction:column;align-items:flex-start}.topbar-label{display:none}.art-meta-right{margin-left:0;width:100%}}
+
+/* ===== NAVY DESIGN SYSTEM OVERRIDE — matches index.html ===== */
+:root{--font:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;--blue:#1A1F44;--blue-d:#2A3266;--blue-10:rgba(26,31,68,.08);--blue-25:rgba(26,31,68,.22);--mint:#5FA98A;--yellow:#D9A54A;--purple:#7C5CFC}
+[data-theme="light"]{--bg:#FFFFFF;--bg-card:#FFFFFF;--bg-el:#F7F7FA;--bg-hover:#EFEFF4;--text:#1A1F44;--muted:#565C82;--subtle:#8A8FB0;--border:rgba(26,31,68,.1);--blockquote-border:#1A1F44;--card-border:rgba(26,31,68,.1);--shadow:0 8px 32px rgba(26,31,68,.08)}
+
+</style>
+<!-- Microsoft Clarity — heatmaps & session recordings. Replace ygypbst024 with your Clarity project ID. -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "ygypbst024");
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="index.html" class="topbar-home">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px"><path d="M2 6L8 1l6 5v8a1 1 0 01-1 1H3a1 1 0 01-1-1V6z"/></svg>
+      Satheesh Mankulam
+    </a>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-label">Noctuna — Article</span>
+  </div>
+  <div class="topbar-actions">
+    
+    <a href="https://play.google.com/store/apps/details?id=com.satheesh.noctuna" target="_blank" class="topbar-btn topbar-play">
+      ↗ Google Play
+    </a>
+  </div>
+</header>
+
+<article class="article-wrap">
+
+  <div class="art-eyebrow">
+    <div class="art-eye-dot"></div>
+    Case Study
+    <span class="art-tag">App Story</span>
+    <span class="art-tag">Design Process</span>
+  </div>
+
+  <h1 class="art-title">My Daughter Asked for<br><em>Stories About Her Favourite Animals.</em></h1>
+  <p class="art-subtitle">The design story behind Noctuna — a bedtime story app built from a three-line brief, and the rules that came out of it.</p>
+
+  <div class="art-meta">
+    <div class="art-author">
+      <div class="art-avatar"><img src="satheesh-photo.jpg" alt="Satheesh Mankulam"></div>
+      <div>
+        <div class="art-author-name">Satheesh Mankulam</div>
+        <div class="art-author-role">Product Designer · Bangalore</div>
+      </div>
+    </div>
+    <div class="art-meta-right">
+      <span class="art-meta-item">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" style="width:12px;height:12px"><circle cx="8" cy="8" r="6"/><path d="M8 4v4l2.5 2.5"/></svg>
+        6 min read
+      </span>
+      <span class="art-meta-item">2026</span>
+      <a href="https://play.google.com/store/apps/details?id=com.satheesh.noctuna" target="_blank" class="art-meta-item" style="color:var(--blue);font-weight:700">Download on Play ↗</a>
+    </div>
+  </div>
+
+  <div class="art-body">
+
+    <p class="art-lead">My daughter asked for an app with bedtime stories about her favourite animals. That is the entire brief, and it decided more than a brief that short has any right to.</p>
+
+    <p><strong>The stories had to be about animals she already loved. They had to end well. And they had to be short enough to finish before she fell asleep.</strong></p>
+
+    <p>Three constraints, none of them about interface, all of them load-bearing. Six versions later they are still the rules I design against.</p>
+
+    <p class="art-h2">V1 — eight stories and a list</p>
+
+    <div class="art-fig"><img src="rd/nc-01-v1.webp" alt="V1 — a plain list of eight stories, and the reading screen" loading="lazy"></div>
+    <p class="art-figcap">V1 — a plain list of eight stories, and the reading screen</p>
+
+    <p><strong>One minute a story.</strong> Every story was written to a minute. A long story is a story that gets interrupted, and an interrupted bedtime story is a negotiation. Short enough to finish means the app ends the night rather than extending it.</p>
+
+    <p><strong>Happy endings as a hard rule.</strong> No peril, no villain, nothing to resolve. This is the one content constraint that has never been relaxed across any version — the app runs in a dark room, minutes before sleep, usually unsupervised.</p>
+
+    <p><strong>A literacy font, not a cute one.</strong> Story text is set in Andika, designed for new readers, with unambiguous a, g and l shapes. The decorative option would have looked more like a children's app and been harder to read along with. A children's app and an app for a child are not the same brief.</p>
+
+    <p><strong>Listen or Read, from day one.</strong> The phone's voice read it aloud and the full text stayed on screen. A child learning to read wants to follow the words; a younger one wants the voice. Picking one would have aged the app out of the house within a year — and that toggle is now the most-used control in it.</p>
+
+    <p>What V1 deliberately lacked: no categories, no favourites, no covers, no sleep timer. Eight stories fit on one screen, and a filter over eight items is decoration.</p>
+
+    <p class="art-h2">V2 — the version that became an app</p>
+
+    <div class="art-fig"><img src="rd/nc-02-v2.webp" alt="V2 — covers and categories, the reading screen, and the parents gate" loading="lazy"></div>
+    <p class="art-figcap">V2 — covers and categories, the reading screen, and the For Grown-Ups gate</p>
+
+    <p>Eight stories became two dozen, and the plain list stopped working the moment a child could no longer see every option at once. V2 had to answer a harder question than "what is in here?" — it had to answer "what do I want tonight?" for someone who cannot yet read the titles.</p>
+
+    <p><strong>A picture is the title.</strong> Every story got a cover in the same night-time storybook style. For a pre-reader the cover <em>is</em> the title, and a consistent style means the library scans as one shelf rather than a folder of images.</p>
+
+    <p><strong>Categories by animal, not by age.</strong> Animals, Ocean, Sky, Magic. A child picking a story does not know their own reading level and does not care — they know they want the one with the bunny. Age bands are a category for the parent, and the parent is not the one choosing at 8pm.</p>
+
+    <p><strong>Standard controls, not giant ones.</strong> Kids' apps default to oversized buttons. This one deliberately uses standard-sized controls. A child who uses a phone at all is already fluent with normal targets, and the giant version made the app feel aimed at someone younger than its actual reader.</p>
+
+    <p><strong>Arithmetic as the lock.</strong> Settings sits behind a sum. Not a PIN to forget, not a password to type one-handed in the dark — a question a parent answers in a second and a four-year-old cannot. The gate exists to prevent accidents, not intrusion, and sizing it to that made it almost invisible to the person it is for.</p>
+
+    <p class="art-h2">Where it is now</p>
+
+    <div class="art-fig"><img src="rd/nc-03-current.webp" alt="Version 2.2 — library, Animals, the player, Create, and For Grown-Ups" loading="lazy"></div>
+    <p class="art-figcap">Version 2.2 — library, Animals, the player, Create, and For Grown-Ups</p>
+
+    <p><strong>A recorded voice, not the phone's.</strong> This is the largest change the app has had. Built-in stories are now narrated in a recorded natural voice; the phone's own text-to-speech is kept only for stories the child writes. Machine narration is fine for text you wrote a minute ago and wrong for the last voice a child hears at night.</p>
+
+    <p><strong>US and UK, both shipped.</strong> The accent sits next to the play control rather than buried in a settings screen. A child in Kerala and a child in Manchester should not hear the same bedtime voice because one market happened to be bigger.</p>
+
+    <p><strong>Create your own, without typing much.</strong> A custom story is built from an emoji, a card colour and a scene — three taps and a short piece of text. A full editor would have been a form, and a form is where a child stops.</p>
+
+    <p class="art-h2">How it changed, version by version</p>
+
+    <div class="art-fig"><img src="rd/nc-04-evolution.webp" alt="Every Noctuna release from V1 to 2.2" loading="lazy"></div>
+    <p class="art-figcap">Every release from V1 to 2.2 — the two drawn in full are marked</p>
+
+    <p>The library grew six-fold and the narration was rebuilt from scratch. The reading screen — cover, Listen or Read, text, one play control — is close to what it was on day one. Everything that arrived since has gone around it.</p>
+
+    <p>The sleep timer is the one addition that changed how the app ends. Stories continue until the timer runs out, or the repeat control replays the same one on a loop for the child who wants exactly that story and no other. Both exist because the real end of the session is sleep, not the end of a file.</p>
+
+    <p class="art-h2">What held, and what I changed my mind about</p>
+
+    <div class="art-fig"><img src="rd/nc-05-held.webp" alt="Rules that held since V1, and five decisions reversed on purpose" loading="lazy"></div>
+    <p class="art-figcap">Rules that held since V1, and five decisions reversed on purpose</p>
+
+    <p>Everything in the left column came out of the original brief and survived without argument. Everything in the right column was reversed because the app was being used by a child who kept getting older.</p>
+
+    <p><strong>I designed a paid voice tier, then dropped it.</strong> A one-time Pro unlock for the recorded narration was fully worked out. It would have made the free app the worse experience at exactly the moment the app matters — and recorded narration is the reason the app is worth opening at all. Noctuna is free, with nothing behind a gate.</p>
+
+    <p><strong>18px became 17px.</strong> I tried larger story text for readability and rejected it. In a dark room the larger setting read as shouting rather than as easier. The player title went the same way, to 16px.</p>
+
+    <hr class="art-hr">
+
+    <p class="art-h2">What I am most pleased with is what it doesn't collect</p>
+
+    <p>No account, no upload, no record of what a child listens to at night. Custom stories are saved on the device only, and the For Grown-Ups screen says so in a sentence rather than linking to a policy. A bedtime app has no business knowing anything.</p>
+
+    <p>Fifty stories now, across seven categories, all with happy endings, all about a minute long. The app my daughter asked for turned out to be a good brief: narrow, specific, and about a real evening rather than a market.</p>
+
+    <div class="art-quote">
+      <p>Noctuna is live on the Play Store. Completely free. No ads, no account, no tracking — fifty stories, read aloud in a real voice.</p>
+    </div>
+
+
+  </div>
+
+  <!-- CTA -->
+  <div class="art-cta">
+    <div class="art-cta-text">
+      <div class="label">Free on Google Play</div>
+      <div class="title">Noctuna</div>
+      <div class="sub">Fifty bedtime stories, read aloud. Free, offline, no ads, no account.</div>
+    </div>
+    <div class="art-cta-btns">
+      <a href="https://play.google.com/store/apps/details?id=com.satheesh.noctuna" target="_blank" class="cta-btn cta-btn-primary">↗ Download App</a>
+      <a href="index.html#app" class="cta-btn cta-btn-ghost">← All Apps</a>
+    </div>
+  </div>
+
+  <!-- Related -->
+  <div class="art-related">
+    <div class="art-related-label">More from Satheesh</div>
+    <div class="related-links">
+      <a href="case-familydose.html" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
+        FamilyDose Story
+      </a>
+      <a href="case-rotawake.html" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>
+        RotaWake Story
+      </a>
+      <a href="https://medium.com/@satheesh.mankulam" target="_blank" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><path d="M12 2H4a1 1 0 00-1 1v10a1 1 0 001 1h8a1 1 0 001-1V3a1 1 0 00-1-1z"/></svg>
+        Medium
+      </a>
+      <a href="index.html#app" class="related-link">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" style="width:11px;height:11px"><rect x="4" y="1" width="8" height="14" rx="2"/><line x1="8" y1="12" x2="8.01" y2="12"/></svg>
+        All Apps
+      </a>
+    </div>
+  </div>
+
+</article>
+
+<script>
+const sun=`<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+const moon=`<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>`;
+
+</script>
+</body>
+</html>
