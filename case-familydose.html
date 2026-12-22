@@ -228,22 +228,18 @@ a{text-decoration:none;color:inherit}
 
   <p>That last choice is the one I would defend hardest. A disabled button still says <em>this is a thing you could do</em>. For a dose that is not due until tomorrow, it is not a thing you could do, so the affordance should not be there to be greyed out.</p>
 
-  <h3>Where the app disagrees with itself</h3>
+  <h3>What held, and what I changed my mind about</h3>
 
-  <div class="art-img natural sa"><img src="rd/fd-08-audit.webp" alt="Consistency audit — decisions held, decisions reversed, and six inconsistencies found in 9.5" loading="lazy"></div>
-  <p class="art-cap">Read against the first build's decisions and the 9.5 source</p>
+  <div class="art-img natural sa"><img src="rd/fd-08-audit.webp" alt="Decisions that held since V1, and the three reversed deliberately in 9.5" loading="lazy"></div>
+  <p class="art-cap">Eleven releases, read against each other</p>
 
-  <p>Writing this case study meant reading eleven releases of my own decisions against each other, and that turned up things I had not noticed while building.</p>
+  <p>Five decisions from the first two years are completely untouched. The add button is still bottom-right, because at 2am you are holding a child in one arm. Search is still within reach. "Everyone" still opens first and stays selected. Export and import are still two separate rows with two separate confirmations. And the app still has no account and no cloud, stated on the About screen rather than buried in a policy page.</p>
 
-  <p>Five decisions from V1 and V5 are completely untouched &mdash; the add button under the thumb, search in reach, "Everyone" as the default, export and import kept apart, and the on-device promise stated on screen. Three were reversed deliberately, all three in 9.5, all three taking reporting off the home screen.</p>
+  <p>Three were reversed, and all three landed in 9.5 — because they were really one decision.</p>
 
-  <p>And six places have drifted. Two of them ship to users: <strong>the About screen displays "Version 8.3" directly above a footer reading "FamilyDose v9.5"</strong>, and every backup file exported from 9.5 is still stamped <code>version: "8.3"</code>. The other four are naming and reasoning &mdash; the nav still says Dashboard for a screen that is now explicitly Today, and "History" no longer means what V1 meant by it, so someone with months of dose records taps it and reads <em>No completed medications yet</em>.</p>
+  <p>There is a pattern in which ones survived. <strong>Everything that held is about reach and trust</strong> — where your thumb lands, what the app opens on, what it promises about your data. <strong>Everything reversed is about status display.</strong> The constants were decided for a person; the reversals were decided for a screen, and a screen is easier to be wrong about.</p>
 
-  <p>None of that is visible release to release. It only shows up when you lay eleven of them side by side, which is the actual argument for doing this at all.</p>
-
-
-
-  <div class="app-cta sa">
+<div class="app-cta sa">
       <div>
         <div class="app-cta-label">Free on Google Play</div>
         <div class="app-cta-title">FamilyDose</div>
