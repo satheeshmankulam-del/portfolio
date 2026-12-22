@@ -146,70 +146,104 @@ a{text-decoration:none;color:inherit}
 
     <p class="sa">I used Claude as my coding partner and Android Studio as my build environment. I fed it my sketches, Figma designs, and the design system I had created. I described user flows and interactions in plain English — the way I'd write a design brief. Claude generated the code.</p>
 
-    <div class="art-img natural sa">
-      <img src="familydose-early-build.webp" alt="Laptop screen showing the FamilyDose project code in an editor" loading="lazy">
-    </div>
+  <h2>What I actually fed it</h2>
 
-    <p class="sa">It wasn't smooth from the start. I struggled, broke things, broke them again, and gradually got a feel for it. One of the earliest walls I hit was token limits — they ran out faster than I expected. I spent sleepless nights thinking, experimenting, trying again. I even took the Pro subscription, and even then, prompting effectively took me nearly a week to figure out.</p>
+  <p>That sentence does a lot of work, so here is what was behind it. The design was finished on paper before any code existed — screens, information architecture, and a release plan running from V1 to V8, written by hand with <em>(New)</em> marked against every addition.</p>
 
-    <div class="art-img natural sa">
-      <img src="familydose-build-nights.webp" alt="Android Studio open on a laptop with the FamilyDose project files and resources" loading="lazy">
-    </div>
+  <h3>V1 — three screens and one job</h3>
 
-    <p class="sa">Through all of it, my wife sat beside me almost every evening — tapping through screens, flagging what felt confusing, questioning flows I'd already convinced myself were obvious. She was my sharpest tester. No filter, no politeness — just <em>'this doesn't make sense, redo it.'</em> Exactly what I needed.</p>
+  <div class="art-img natural sa"><img src="rd/fd-02-v1.webp" alt="V1 — Dashboard, History, Settings. The whole app answers one question." loading="lazy"></div>
+  <p class="art-cap">V1 — Dashboard, History, Settings. The whole app answers one question.</p>
 
-    <p class="sa">After we launched on the Play Store, a close friend picked it up and used it for real. He came back with small but important bugs. We fixed them together. Nothing about this was solo.</p>
+  <p>The add button is a floating button rather than a toolbar item, because at 2am you are using one hand and your thumb is already at the bottom of the screen. History is a separate screen rather than a filter, because the dashboard answers <em>what now</em> and history answers <em>did we already</em> — two different questions, asked in two different moods.</p>
 
-    <p class="sa">There were nights I wanted to quit. Play Store rejections, cryptic build errors, screens that looked broken on certain phones. But there was also the moment the app passed review and went live — and I sat there staring at a Play Store listing with my name on it, for something that genuinely came from a real problem, built with nothing but design instinct, stubbornness, and an AI.</p>
+  <p>And the thing it got wrong, which is bigger than anything it got right: no concept of <strong>who</strong>. The problem was two parents and one sick child, but the same house had my mother's tablets and my father's. A dose belonged to nobody in particular. Closing that gap took four more releases and changed what the app fundamentally was.</p>
 
-    <div class="art-img natural sa">
-      <img src="familydose-rejection.webp" alt="Google Play Support emails showing the app status as rejected" loading="lazy">
-      <div class="art-cap">Rejection mail.</div>
-    </div>
+  <h3>V5 — members, and the shape changes</h3>
 
-    <p class="sa">If you're a designer sitting on an idea, waiting until you "learn to code properly", stop waiting. The gap between <em>designers who can't build</em> and <em>engineers who can't design</em> has never been thinner.</p>
+  <div class="art-img natural sa"><img src="rd/fd-03-v5.webp" alt="V5 — member filter, progress tiles, dark mode, Settings grouped into categories" loading="lazy"></div>
+  <p class="art-cap">V5 — member filter, progress tiles, dark mode, Settings grouped into categories</p>
 
-    <div class="art-img natural sa">
-      <img src="familydose-approval.webp" alt="Email from Google Play granting the app production access" loading="lazy">
-      <div class="art-cap">Production approval.</div>
-    </div>
+  <p>A single list can be sorted by time. The moment four people share it, time is the wrong primary axis — you need to answer "has <em>she</em> had hers" without reading every row.</p>
 
-    <p class="sa">Whether AI will replace engineers or replace designers is still a loud, ongoing argument. I'm not here to settle it. But what I know from living it is this: <strong>that gap — the one that used to keep ideas locked inside Figma forever — is closing fast.</strong></p>
+  <p>The filter chips are the cheapest possible answer. No new screen, no mode, no setting buried three levels down. One tap narrows the dashboard and everything below re-reads as that person's day. "Everyone" stays first and stays default, so the app still opens on the household view a carer wants.</p>
 
-    <div class="art-img natural sa">
-      <img src="familydose-android-studio.webp" alt="Android Studio project menu showing the FamilyDose builds under recent projects" loading="lazy">
-    </div>
+  <p>Dark mode shipped in the same release, and it is not cosmetic here. This app gets opened at 2am by someone who was asleep, usually in a room where a child is still sleeping. Export and import were split into two rows in the same pass — they are opposite actions with opposite consequences, and one of them overwrites everything you have.</p>
 
-    <div class="art-quote sa">
-      <p>You already understand the user. You already know what good feels like.</p>
-    </div>
+  <h3>V8 — a second job, and the worst bug of the project</h3>
 
-    <p class="sa"><strong>Go build the thing.</strong></p>
+  <div class="art-img natural sa"><img src="rd/fd-04-v83.webp" alt="The shipped build — member adherence, dose reporting, and the Organiser" loading="lazy"></div>
+  <p class="art-cap">The shipped build — member adherence, dose reporting, and the Organiser</p>
 
-    <div class="art-img natural sa">
-      <img src="familydose-playstore.webp" alt="FamilyDose: Daily Reminder on the Google Play Store with a 5-star rating" loading="lazy">
-      <div class="art-cap">FamilyDose on the Play Store — free, trilingual, no account.</div>
-    </div>
+  <p>Nothing in the early plan predicts the Organiser. It tracks expiry dates, quantity, and where in the house a medicine is kept. It exists because I was using my own app in my own house and kept finding expired bottles at the back of a shelf.</p>
 
-    <hr class="sa">
+  <p>It also broke everything once. Photos were stored as base64 strings, they inflated past the storage limit, and the Organiser's data went with them. That failure produced the one rule I have carried into every app since: <strong>store strokes and references, never blobs.</strong></p>
 
-    <h2 class="sa">One more thing — and it matters.</h2>
+  <p>The adherence block is where the app finally arrives. V1 could tell you whether a dose was given. The current build tells you <strong>89%, 25 of 28</strong>, and which person is carrying the misses. Per-member bars sit next to the number rather than behind a tap — one household average would be tidier and useless, because it hides exactly the person who needs chasing.</p>
 
-    <p class="sa">While building FamilyDose, I looked at what else existed in this space. Most medication reminder apps have a free tier. And most free tiers quietly cap the thing you actually need — reminders per day, number of family members you can add, history older than a month, language options.</p>
+  <h3>Every release, in order</h3>
 
-    <p class="sa">I understand the business logic. But I kept thinking about who actually uses a medication reminder app.</p>
+  <div class="art-img natural sa"><img src="rd/fd-05-timeline.webp" alt="Nine releases, and what changed in each" loading="lazy"></div>
+  <p class="art-cap">Nine releases, and what changed in each</p>
 
-    <p class="sa">It's not a power user optimising their workflow. It's a tired parent at 2am. A caregiver managing an elderly parent's schedule. Someone in a smaller city, on a mid-range phone, whose family speaks Malayalam or Hindi and not English.</p>
+  <p>Laid out in one view, something becomes obvious that nine months of incremental work hid completely. <strong>Two releases change the shape of the app</strong> — V5 adds people, V8 adds a second job. The other seven are a designer noticing something small and fixing it.</p>
 
-    <p class="sa">For these users, hitting a paywall isn't a nudge to upgrade. It's the app failing them at the exact moment it was supposed to help.</p>
+  <p>Three of the nine touch Settings, which turns out to be the most honest signal in the list. Settings is where unplanned features land. Watching it grow from five flat rows to four grouped categories is the cheapest way to read what an app is quietly becoming.</p>
 
-    <div class="art-callout sa">
-      <div class="art-callout-eye">A design decision, not a growth strategy</div>
-      <p>As a UX designer, I think about access as part of the design. A health tool that works differently depending on what you can afford isn't a neutral product — it's making a choice about who deserves the full experience.</p>
-      <p>FamilyDose is completely free. All family members, all reminders, full history, trilingual support — English, Malayalam, and Hindi. No feature tiers. No subscription. <strong>That's not a marketing position. It's a design position.</strong></p>
-    </div>
+  <h3>One screen, eight releases apart</h3>
 
-    <div class="app-cta sa">
+  <div class="art-img natural sa"><img src="rd/fd-06-evolution.webp" alt="The dashboard at V1, V5 and the current build" loading="lazy"></div>
+  <p class="art-cap">The dashboard at V1, V5 and the current build</p>
+
+  <p>Three things never move: the mark top-left, search top-right, add button bottom-right. Someone who learned V1 can still use the current build without looking. That was never a written principle — it is what happens when every release is an edit rather than a redesign.</p>
+
+  <p>Now look at what did move. The medicine list has fallen from the top of the screen to below the fold. The first thing you see today is not <em>what is due</em>. It is <em>how are we doing</em>.</p>
+
+  <p>I built that, and I was pleased with it. The adherence screen is the most impressive thing in the app and I gave it the best position on the screen. It was the wrong default &mdash; someone opening this at 2am wants today's doses, not a weekly percentage. The reporting earned its place in the app; it did not earn the top of the home screen. I could not see it while building, because each release only moved things a little.</p>
+
+  <blockquote>A log answers about now. A record answers about a pattern. FamilyDose became a record and quietly stopped being a log.</blockquote>
+
+  <h3>9.5 &mdash; taking the home screen back</h3>
+
+  <p>So the most recent release undoes it. The next dose now leads the screen, and what you do about it depends on when it is due &mdash; a three-tier rule I ended up writing down because the edge cases kept biting:</p>
+
+  <ul>
+    <li><strong>Overdue, or due within 30 minutes</strong> &mdash; <em>Mark as taken</em> and <em>Snooze</em></li>
+    <li><strong>Later today</strong> &mdash; <em>Mark as taken</em> only; there is nothing to snooze yet</li>
+    <li><strong>Tomorrow or beyond</strong> &mdash; a quiet info card with no actions at all</li>
+  </ul>
+
+  <p>Below it, today's doses run as a timeline with the taken ones ticked off inline. Members became avatar chips. And the stat tiles and the week chart &mdash; the things I had been proudest of &mdash; came off the home screen entirely. The reporting still exists; it just lives where you go to look for it rather than where you land.</p>
+
+  <p>The same release added a low-stock alert in the Organiser, and the way it is wired matters more than the badge. It watches the items list rather than hooking into the mark-as-taken path, so it catches every route a quantity can drop by &mdash; a linked dose, a manual edit, an import &mdash; not just the obvious one. It latches, too: it fires once on the way down and re-arms only after you restock, so a single low item never nags.</p>
+
+  <p>Eight releases of small good decisions had added up to one bad one. The only reason I caught it was putting three versions of the same screen side by side and reading them as a sequence instead of as a run of improvements.</p>
+
+  <h3>The app as it stands</h3>
+
+  <div class="art-img natural sa"><img src="rd/fd-07-current.webp" alt="FamilyDose 9.5 — the three hero tiers, missed check-in, Organiser and Manage" loading="lazy"></div>
+  <p class="art-cap">FamilyDose 9.5 — the first three screens are the same screen under each of the three tiers</p>
+
+  <p>The first three above are the same home screen under each tier. Overdue turns amber and offers both actions. Later today is blue and offers one. Tomorrow is a quiet green card with no button at all &mdash; not a disabled one, none.</p>
+
+  <p>That last choice is the one I would defend hardest. A disabled button still says <em>this is a thing you could do</em>. For a dose that is not due until tomorrow, it is not a thing you could do, so the affordance should not be there to be greyed out.</p>
+
+  <h3>Where the app disagrees with itself</h3>
+
+  <div class="art-img natural sa"><img src="rd/fd-08-audit.webp" alt="Consistency audit — decisions held, decisions reversed, and six inconsistencies found in 9.5" loading="lazy"></div>
+  <p class="art-cap">Read against the first build's decisions and the 9.5 source</p>
+
+  <p>Writing this case study meant reading eleven releases of my own decisions against each other, and that turned up things I had not noticed while building.</p>
+
+  <p>Five decisions from V1 and V5 are completely untouched &mdash; the add button under the thumb, search in reach, "Everyone" as the default, export and import kept apart, and the on-device promise stated on screen. Three were reversed deliberately, all three in 9.5, all three taking reporting off the home screen.</p>
+
+  <p>And six places have drifted. Two of them ship to users: <strong>the About screen displays "Version 8.3" directly above a footer reading "FamilyDose v9.5"</strong>, and every backup file exported from 9.5 is still stamped <code>version: "8.3"</code>. The other four are naming and reasoning &mdash; the nav still says Dashboard for a screen that is now explicitly Today, and "History" no longer means what V1 meant by it, so someone with months of dose records taps it and reads <em>No completed medications yet</em>.</p>
+
+  <p>None of that is visible release to release. It only shows up when you lay eleven of them side by side, which is the actual argument for doing this at all.</p>
+
+
+
+  <div class="app-cta sa">
       <div>
         <div class="app-cta-label">Free on Google Play</div>
         <div class="app-cta-title">FamilyDose</div>
