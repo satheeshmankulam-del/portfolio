@@ -95,14 +95,17 @@ img,svg{display:block}
 @media(max-width:560px){.writing-item{grid-template-columns:64px 1fr}.writing-thumb{width:64px;height:64px}}
 
 /* ===== APPS — vector cards (side projects style) ===== */
-.apps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem}
-.app-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:1.6rem 1.3rem;box-shadow:0 1px 3px rgba(26,31,68,.04);transition:box-shadow .22s ease,transform .22s ease}
+.apps-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.1rem;align-items:stretch}
+.app-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:1.6rem 1.3rem;box-shadow:0 1px 3px rgba(26,31,68,.04);transition:box-shadow .22s ease,transform .22s ease;display:flex;flex-direction:column;height:100%}
 .app-card:hover{box-shadow:0 12px 30px rgba(26,31,68,.11);transform:translateY(-4px)}
 .app-thumb{width:56px;height:56px;border-radius:14px;margin-bottom:1.4rem;display:block;object-fit:contain}
 .app-name{font-size:1.08rem;font-weight:800;color:var(--navy);margin-bottom:.5rem;letter-spacing:-.01em}
 .app-desc{font-size:.82rem;color:var(--navy-soft);line-height:1.65;margin-bottom:1.1rem}
-.app-badge{font-size:.7rem;font-weight:700;color:#2E9E5B;background:rgba(46,158,91,.1);padding:.22rem .65rem;border-radius:100px;display:inline-block;margin-bottom:.75rem}
+.app-badge{font-size:.7rem;font-weight:700;color:#2E9E5B;background:rgba(46,158,91,.1);padding:.22rem .65rem;border-radius:100px;display:inline-block;align-self:flex-start;margin-bottom:.75rem}
 .app-link{font-size:.85rem;font-weight:700;color:var(--navy);display:inline-flex;align-items:center;gap:.3rem}
+.app-links{margin-top:auto;padding-top:.3rem;display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.app-links .app-link-sec{font-size:.8rem;font-weight:600;color:var(--navy-soft);display:inline-flex;align-items:center;gap:.3rem}
+.app-links .app-link-sec:hover{color:var(--navy)}
 @media(max-width:1060px){.apps-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.apps-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.apps-grid{grid-template-columns:1fr}}
@@ -324,38 +327,38 @@ img,svg{display:block}
     <div class="apps-grid">
       <div class="app-card sa">
         <img class="app-thumb" src="familydose_logo.png" alt="FamilyDose app logo" loading="lazy">
-        <span class="app-badge">Live · v7.8</span>
+        <span class="app-badge">Live</span>
         <div class="app-name">FamilyDose</div>
         <div class="app-desc">Trilingual family medication tracker — built solo, shipped to Play Store.</div>
-        <a href="case-familydose.html" class="app-link">Read the story →</a>
+        <div class="app-links"><a href="case-familydose.html" class="app-link">Read the story →</a><a href="https://familydose.netlify.app/" target="_blank" rel="noopener" class="app-link-sec">Visit website ↗</a></div>
       </div>
       <div class="app-card sa">
         <img class="app-thumb" src="linked_logo.png" alt="linked app logo" loading="lazy">
-        <span class="app-badge">Live · v5.6</span>
+        <span class="app-badge">Live</span>
         <div class="app-name">linked</div>
         <div class="app-desc">Free visual bookmark manager. Data stays on your device.</div>
-        <a href="case-linked.html" class="app-link">Read the story →</a>
+        <div class="app-links"><a href="case-linked.html" class="app-link">Read the story →</a><a href="https://linkedbookmark.netlify.app/" target="_blank" rel="noopener" class="app-link-sec">Visit website ↗</a></div>
       </div>
       <div class="app-card sa">
         <img class="app-thumb" src="spendcast_logo.png" alt="SpendCast app logo" loading="lazy">
-        <span class="app-badge">Live · v5.7</span>
+        <span class="app-badge">Live</span>
         <div class="app-name">SpendCast</div>
         <div class="app-desc">Offline budget tracker. No account, no paywall, full history free.</div>
-        <a href="case-spendcast.html" class="app-link">Read the story →</a>
+        <div class="app-links"><a href="case-spendcast.html" class="app-link">Read the story →</a><a href="https://spendcast.netlify.app/" target="_blank" rel="noopener" class="app-link-sec">Visit website ↗</a></div>
       </div>
       <div class="app-card sa">
         <img class="app-thumb" src="noctuna_logo.png" alt="Noctuna app logo" loading="lazy">
-        <span class="app-badge">Live · v2.2</span>
+        <span class="app-badge">Live</span>
         <div class="app-name">Noctuna</div>
         <div class="app-desc">Cosy bedtime stories for kids — offline, ad-free, no tracking.</div>
-        <a href="case-noctuna.html" class="app-link">Read the story →</a>
+        <div class="app-links"><a href="case-noctuna.html" class="app-link">Read the story →</a><a href="https://noctuna.netlify.app/" target="_blank" rel="noopener" class="app-link-sec">Visit website ↗</a></div>
       </div>
       <div class="app-card sa">
         <img class="app-thumb" src="rotawake_logo.png" alt="RotaWake app logo" loading="lazy">
-        <span class="app-badge">Live · v2.7</span>
+        <span class="app-badge">Live</span>
         <div class="app-name">RotaWake</div>
         <div class="app-desc">Shift pattern calendar — set it once, see months ahead. Offline, no account.</div>
-        <a href="case-rotawake.html" class="app-link">Read the story →</a>
+        <div class="app-links"><a href="case-rotawake.html" class="app-link">Read the story →</a><a href="https://rotawake.netlify.app/" target="_blank" rel="noopener" class="app-link-sec">Visit website ↗</a></div>
       </div>
     </div>
   </section>
