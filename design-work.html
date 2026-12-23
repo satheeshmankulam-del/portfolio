@@ -56,6 +56,14 @@ a{text-decoration:none;color:inherit}
 footer{padding:2.5rem clamp(1.25rem,5vw,3.5rem);border-top:1px solid var(--border);text-align:center;font-size:.78rem;color:var(--muted)}
 .sa{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .sa.in{opacity:1;transform:translateY(0)}
+
+.client-card{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:1.8rem;display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;box-shadow:0 1px 3px rgba(26,31,68,.04);transition:box-shadow .22s ease,transform .22s ease}
+.client-card:hover{box-shadow:0 12px 30px rgba(26,31,68,.11);transform:translateY(-4px)}
+.client-card img{width:200px;max-width:45%;height:auto;border-radius:12px;background:#fff;display:block}
+.client-body{flex:1;min-width:240px}
+.client-name{font-size:1.08rem;font-weight:800;color:var(--navy);margin:.55rem 0 .5rem;letter-spacing:-.01em}
+.client-desc{font-size:.82rem;color:var(--navy-soft);line-height:1.65;margin-bottom:1.1rem}
+@media(max-width:560px){.client-card img{width:140px;max-width:100%}}
 @media(max-width:760px){.dw-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.dw-grid{grid-template-columns:1fr}}
 </style>
@@ -81,7 +89,23 @@ footer{padding:2.5rem clamp(1.25rem,5vw,3.5rem);border-top:1px solid var(--borde
   <div class="page-head">
     <div class="page-eye sa">02 · Design Work</div>
     <h1 class="page-title sa">Explorations &amp; Design Systems</h1>
-    <p class="page-sub sa">Visual design explorations, UI components, motion packs and design system experiments — published on Figma Community.</p>
+    <p class="page-sub sa">Client work, plus visual design explorations, UI components, motion packs and design system experiments — published on Figma Community.</p>
+  </div>
+
+
+  <div class="plat-section" id="client">
+    <div class="plat-head sa">
+      <div class="plat-label">Client Work</div>
+    </div>
+    <div class="client-card sa">
+      <img src="muralika-logo.webp" alt="Muralika School of Music logo" loading="lazy" width="200" height="200">
+      <div class="client-body">
+        <div class="dw-badge">Live · Client site</div>
+        <div class="client-name">Muralika School of Music</div>
+        <div class="client-desc">A website for a Thiruvananthapuram music school — design and build, with online-class info, a gallery of temple concerts, and booking enquiries.</div>
+        <a href="https://muralikamusics.netlify.app/" target="_blank" rel="noopener" class="plat-link">Visit the site →</a>
+      </div>
+    </div>
   </div>
 
 
